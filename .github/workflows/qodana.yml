@@ -1,0 +1,44 @@
+name: Qodana
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# The two jobs differ only in the qodana-action version, and so in the linter build it downloads.
+jobs:
+  qodana-2026-3:
+    name: Qodana 2026.3 (reports the false positive)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880  # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: JetBrains/qodana-action@aa698739cd4b8204ad53291bea7e16cd75da3c9f  # v2026.3.1
+        with:
+          args: --linter qodana-jvm-community --within-docker=false
+          use-caches: false
+          pr-mode: false
+
+  qodana-2026-2:
+    name: Qodana 2026.2 (reports nothing)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880  # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: JetBrains/qodana-action@3e8d76ff0e0241618abd808682f426afe84bab3f  # v2026.2.2
+        with:
+          args: --linter qodana-jvm-community --within-docker=false
+          use-caches: false
+          pr-mode: false

@@ -1,0 +1,11 @@
+version: "1.0"
+
+profile:
+  name: empty
+
+include:
+  - name: ConditionCoveredByFurtherCondition
+  - name: ConstantValue
+
+# Any finding fails the job, so the job on an affected linter version is red.
+failThreshold: 0
